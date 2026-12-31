@@ -3,32 +3,31 @@ import express from 'express';
 const app = express();
 
 
-app.get('/user/:userid',(req,res)=>{
 
-  console.log(req.params);
-    //  console.log(req.query)
-    res.send({firstname:"sunny",email:'sunny@gmail.com'});
+app.get('/admin/getData', (req, res) => {
+
+   throw new Error('problem with db')
+    res.send('all data sent.....')
 });
 
-// app.get('/user',(req,res)=>{
-//     res.send({firstname:"sunny",email:'sunny@gmail.com'});
-// });
-
-app.post('/user',(req,res)=>{
-    //data added in db
-    res.send("save data successfully.");
+app.post('/admin/addData', (req, res) => {
+  //data added in db
+ 
+  res.send("save data successfully.");
 });
 
 
 
+app.use((err, req, res, next) => {
 
+  if (err) {
+ res.status(500).send('something went wrong');
+  }
+  else{
+    next();
+  }
 
+ 
+});
 
-// app.get('/home',(req,res)=>{
-//     res.send('we are at home page...!');
-// });
-
-// app.get('/about',(req,res)=>{
-//     res.send('we are at About page...!');
-// });
-app.listen(3002, ()=>console.log('server run on 3002 port'));
+app.listen(3002, () => console.log('server run on 3002 port'));
