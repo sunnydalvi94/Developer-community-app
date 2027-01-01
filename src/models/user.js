@@ -22,6 +22,18 @@ const userSchema = new Schema({
         type: String,
 
     },
+    password:{
+        type : String,
+    },
+    photoUrl:{
+        type:String
+    },
+    about:{
+        type:String
+    },
+    skills:{
+        type:[String]
+    }
 
 });
 
