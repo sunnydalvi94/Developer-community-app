@@ -5,12 +5,11 @@ import { connectDb } from './config/database.js';
 import { User } from './models/user.js';
 
 const app = express();
-const allowedOrigins = (process.env.FRONTEND_ORIGINS ?? 'http://localhost:5173')
-  .split(',')
-  .map((origin) => origin.trim())
-  .filter(Boolean);
+const PORT = process.env.PORT || 3002;
 
-app.use(cors({ origin: allowedOrigins }));
+app.use(cors({
+  origin: ['http://localhost:5173', 'http://13.61.34.216'],
+}));
 app.use(express.json());
 
 
@@ -50,20 +49,12 @@ app.get("/user",async (req,res)=>{
 // })
 
 
-const startServer = async () => {
-  const port = Number(process.env.PORT ?? 3002);
-
-  if (!Number.isInteger(port) || port < 1 || port > 65535) {
-    throw new Error('PORT must be an integer between 1 and 65535');
-  }
-
-  await connectDb();
-  console.log('database connected');
-
-  app.listen(port, () => console.log(`server run on ${port} port`));
-};
-
-startServer().catch((err) => {
-  console.error('Server startup failed:', err);
-  process.exitCode = 1;
-});
+connectDb()
+  .then(() => {
+    console.log('database connected');
+    app.listen(PORT, () => console.log(`server run on ${PORT} port`));
+  })
+  .catch((err) => {
+    console.error('Database connection failed:', err);
+    process.exit(1);
+  });
